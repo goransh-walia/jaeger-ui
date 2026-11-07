@@ -178,6 +178,7 @@ def main():
     validate_version(version)
     check_gh_auth()
     
+    branch_name = create_branch(version, dry_run=args.dry_run)
     notes = generate_release_notes()
     update_changelog(version, notes, dry_run=args.dry_run)
     update_package_json(version, dry_run=args.dry_run)
@@ -186,7 +187,6 @@ def main():
     if args.dry_run:
         print("Dry run finished. No changes were made.")
     else:
-        branch_name = create_branch(version, dry_run=args.dry_run)
         git_commit_and_pr(version, branch_name, issue)
 
 if __name__ == "__main__":
